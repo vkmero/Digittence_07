@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Digittence | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<section class="hero-section" style="justify-content:center; text-align:center;">
+    <div class="hero-content" style="max-width:400px; background: rgba(255,255,255,0.15); padding:30px; border-radius:15px; backdrop-filter:blur(8px);">
+        <h2>Faculty Login</h2>
+        <input type="email" id="email" placeholder="Email" style="width:100%; padding:12px; margin:10px 0; border-radius:12px; border:none;">
+        <input type="password" id="password" placeholder="Password" style="width:100%; padding:12px; margin:10px 0; border-radius:12px; border:none;">
+        <button id="loginBtn" class="btn-primary" style="width:100%; margin-top:10px;">Login</button>
+        <p style="margin-top:10px;">Don't have an account? <a href="register.html" style="color:#00e5ff;">Register</a></p>
+    </div>
+</section>
+
+<script>
+    const loginBtn = document.getElementById('loginBtn');
+    loginBtn.addEventListener('click', async () => {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        const res = await fetch('http://localhost:5000/api/auth/login', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({email, password})
+        });
+
+        const data = await res.json();
+        if(!res.ok) return alert(data.message);
+
+        localStorage.setItem('token', data.token);
+        window.location.href = 'dashboard.html';
+    });
+</script>
+
+</body>
+</html>
